@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛИР — сервис, обслуживание и аренда поломоечных машин в Казани</title>
+<meta name="description" content="ЛИР — профессиональный сервис, техническое обслуживание и аренда поломоечных машин в Казани. С 2017 года. Быстрый ремонт, оригинальные запчасти.">
+<style>
+  :root {
+    --orange: #ff7a00;
+    --orange-dark: #e56a00;
+    --black: #0d0d0d;
+    --dark: #1a1a1a;
+    --gray: #a3a3a3;
+    --light: #f5f5f5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--black);
+    color: var(--light);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 6vw; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13, 13, 13, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .header-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 6vw; position: relative;
+  }
+
+  /* ИСПРАВЛЕННЫЙ ЛОГОТИП */
+  .logo {
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .logo span { color: var(--orange); }
+
+  /* Меню */
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { font-size: 0.95rem; opacity: 0.85; transition: 0.2s; position: relative; }
+  nav a:hover { opacity: 1; color: var(--orange); }
+  .header-phone {
+    font-weight: 700; font-size: 1.05rem; color: var(--orange);
+    white-space: nowrap;
+  }
+  .burger { display: none; font-size: 1.8rem; cursor: pointer; color: var(--orange); padding: 5px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    padding: 100px 6vw 120px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 122, 0, 0.15), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255, 122, 0, 0.08), transparent 50%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+    width: 500px; height: 500px;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,122,0,0.06) 20px, rgba(255,122,0,0.06) 22px);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 800px; }
+  .badge {
+    display: inline-block; padding: 6px 16px;
+    background: rgba(255, 122, 0, 0.12);
+    border: 1px solid rgba(255, 122, 0, 0.4);
+    border-radius: 50px;
+    color: var(--orange); font-size: 0.85rem; font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5.5vw, 3.8rem);
+    line-height: 1.1; font-weight: 800;
+    margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    font-size: 1.15rem; color: var(--gray);
+    max-width: 600px; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 34px; border-radius: 8px;
+    font-weight: 700; font-size: 1rem;
+    transition: 0.25s; cursor: pointer; border: 2px solid transparent;
+  }
+  .btn-primary {
+    background: var(--orange); color: var(--black);
+  }
+  .btn-primary:hover {
+    background: var(--orange-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 122, 0, 0.35);
+  }
+  .btn-outline {
+    background: transparent; color: var(--light);
+    border-color: #3a3a3a;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    flex-wrap: wrap;
+  }
+  .stat strong {
+    display: block; font-size: 2.2rem; color: var(--orange);
+    font-weight: 800; line-height: 1;
+  }
+  .stat small { color: var(--gray); font-size: 0.9rem; }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 90px 0; }
+  .section-head { text-align: center; margin-bottom: 60px; }
+  .section-tag {
+    color: var(--orange); font-weight: 700; letter-spacing: 2px;
+    font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px;
+    display: block;
+  }
+  .section-head h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800; line-height: 1.2;
+  }
+  .section-head p { color: var(--gray); max-width: 600px; margin: 16px auto 0; }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--dark); border-top: 1px solid #242424; border-bottom: 1px solid #242424; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  .service {
+    background: var(--black);
+    border: 1px solid #262626;
+    border-radius: 16px;
+    padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: 0.3s;
+  }
+  .service::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--orange); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service:hover { transform: translateY(-8px); border-color: #3a3a3a; }
+  .service:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-size: 3rem; font-weight: 900; color: #262626; line-height: 1;
+    margin-bottom: 16px;
+  }
+  .service h3 { font-size: 1.4rem; margin-bottom: 12px; }
+  .service h3 span { color: var(--orange); }
+  .service p { color: var(--gray); font-size: 0.98rem; margin-bottom: 20px; }
+  .service ul { list-style: none; }
+  .service ul li {
+    padding: 8px 0 8px 24px; position: relative;
+    font-size: 0.95rem; color: #d4d4d4;
+    border-top: 1px solid #1f1f1f;
+  }
+  .service ul li::before {
+    content: "✓"; position: absolute; left: 0;
+    color: var(--orange); font-weight: 800;
+  }
+
+  /* ===== ADVANTAGES ===== */
+  .adv-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .adv {
+    padding: 32px;
+    background: linear-gradient(180deg, #161616, #0d0d0d);
+    border: 1px solid #242424;
+    border-radius: 16px;
+    transition: 0.25s;
+  }
+  .adv:hover { border-color: var(--orange); }
+  .adv-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: rgba(255, 122, 0, 0.12);
+    color: var(--orange);
+    display: grid; place-items: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+  }
+  .adv h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .adv p { color: var(--gray); font-size: 0.93rem; }
+
+  /* ===== REVIEWS ===== */
+  .reviews { background: #111; }
+  .review-card {
+    background: var(--dark); padding: 32px; border-radius: 16px;
+    border: 1px solid #262626; position: relative;
+  }
+  .review-text { font-style: italic; color: #d4d4d4; margin-bottom: 24px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--orange);
+    display: grid; place-items: center; font-weight: 800; color: var(--black);
+  }
+  .review-author strong { display: block; font-size: 0.95rem; }
+  .review-author span { font-size: 0.8rem; color: var(--gray); }
+
+  /* ===== CTA ===== */
+  .cta {
+    background: linear-gradient(135deg, var(--orange), #ff9500);
+    color: var(--black);
+    text-align: center;
+    padding: 70px 6vw;
+    border-radius: 24px;
+    margin: 0 auto;
+    max-width: 1100px;
+  }
+  .cta h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 16px; font-weight: 800; }
+  .cta p { max-width: 600px; margin: 0 auto 32px; font-size: 1.05rem; }
+  .cta .btn { background: var(--black); color: var(--light); }
+  .cta .btn:hover { background: #000; transform: translateY(-2px); }
+
+  /* ===== CONTACT ===== */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: start;
+  }
+  .contact-info h2 { font-size: 2rem; margin-bottom: 20px; }
+  .contact-info p { color: var(--gray); margin-bottom: 32px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 0; border-bottom: 1px solid #242424;
+  }
+  .contact-item .ci-icon { color: var(--orange); font-size: 1.4rem; flex-shrink: 0; }
+  .contact-item strong { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+  .contact-item a { color: var(--gray); transition: 0.2s; }
+  .contact-item a:hover { color: var(--orange); }
+
+  form {
+    background: var(--dark);
+    padding: 40px; border-radius: 16px;
+    border: 1px solid #262626;
+  }
+  form h3 { margin-bottom: 24px; font-size: 1.4rem; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 0.9rem; margin-bottom: 8px; color: var(--gray); }
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 14px 16px;
+    background: var(--black); color: var(--light);
+    border: 1px solid #333; border-radius: 8px;
+    font-size: 1rem; font-family: inherit; transition: 0.2s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none; border-color: var(--orange);
+  }
+  .field textarea { resize: vertical; min-height: 100px; }
+  form .btn { width: 100%; justify-content: center; }
+  .form-note { font-size: 0.8rem; color: #666; text-align: center; margin-top: 14px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid #242424;
+    padding: 40px 6vw;
+    text-align: center;
+    color: var(--gray); font-size: 0.9rem;
+  }
+  footer .logo { margin-bottom: 16px; display: inline-block; }
+  footer nav ul { justify-content: center; margin: 16px 0; flex-wrap: wrap; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px) {
+    nav {
+      display: none;
+      position: absolute; top: 100%; left: 0; width: 100%;
+      background: var(--dark); border-bottom: 1px solid #242424;
+      padding: 10px 6vw 20px; flex-direction: column;
+    }
+    nav.active { display: block; }
+    nav ul { flex-direction: column; gap: 16px; }
+    nav a { display: block; font-size: 1.1rem; padding: 8px 0; }
+
+    .header-phone { display: none; }
+    .burger { display: block; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding: 70px 6vw 80px; }
+    .hero-stats { gap: 32px; }
+    .stat strong { font-size: 1.8rem; }
+    section { padding: 70px 0; }
+  }
+  @media (max-width: 480px) {
+    .btn { padding: 14px 24px; font-size: 0.95rem; width: 100%; justify-content: center; }
+    .hero-btns { flex-direction: column; }
+    form { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      ЛИ<span>Р</span>
+    </a>
+    <nav id="nav-menu">
+      <ul>
+        <li><a href="#services">Сервис</a></li>
+        <li><a href="#services">Аренда</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+      </ul>
+    </nav>
+    <a href="tel:+79003220484" class="header-phone">8 900 322 04 84</a>
+    <div class="burger" onclick="toggleMenu()">☰</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge">Сервис · Обслуживание · Аренда</span>
+    <h1>Поломоечные машины — <span>под ключ</span> для вашего бизнеса</h1>
+    <p>Профессиональный ремонт, плановое обслуживание и выгодная аренда поломоечной техники в Казани. Работаем с любыми брендами, выезжаем на объект.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Оставить заявку →</a>
+      <a href="#services" class="btn btn-outline">Наши услуги</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>2017</strong><small>года на рынке</small></div>
+      <div class="stat"><strong>500+</strong><small>довольных клиентов</small></div>
+      <div class="stat"><strong>24/7</strong><small>приём заявок</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Что мы делаем</span>
+      <h2>Три направления — один надёжный партнёр</h2>
+      <p>Полный цикл работ с поломоечной техникой: от диагностики до сдачи в аренду.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service">
+        <div class="service-num">01</div>
+        <h3>Сервис и <span>ремонт</span></h3>
+        <p>Диагностика и восстановление поломоечных машин любой сложности.</p>
+        <ul>
+          <li>Диагностика на объекте</li>
+          <li>Ремонт узлов и агрегатов</li>
+          <li>Оригинальные запчасти</li>
+          <li>Гарантия на работы</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div class="service-num">02</div>
+        <h3>Техническое <span>обслуживание</span></h3>
+        <p>Плановое ТО для бесперебойной работы техники и продления срока службы.</p>
+        <ul>
+          <li>Регулярное ТО по графику</li>
+          <li>Чистка и смазка узлов</li>
+          <li>Замена расходников</li>
+          <li>Договор на обслуживание</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div class="service-num">03</div>
+        <h3>Аренда <span>техники</span></h3>
+        <p>Поломоечные машины в аренду — без покупки и лишних затрат.</p>
+        <ul>
+          <li>Гибкие сроки аренды</li>
+          <li>Доставка на объект</li>
+          <li>Обучение персонала</li>
+          <li>Сервис включён</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Почему ЛИР</span>
+      <h2>Работаем так, чтобы вы возвращались</h2>
+    </div>
+    <div class="adv-grid">
+      <div class="adv">
+        <div class="adv-icon">⚡</div>
+        <h3>Быстрый выезд</h3>
+        <p>Реагируем на заявку в течение 24 часов и выезжаем на объект в удобное время.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">🛠</div>
+        <h3>Опытные мастера</h3>
+        <p>Инженеры с многолетним опытом работы с техникой ведущих брендов.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">📦</div>
+        <h3>Запчасти в наличии</h3>
+        <p>Собственный склад расходников и комплектующих — без долгих ожиданий.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">📄</div>
+        <h3>Прозрачные условия</h3>
+        <p>Фиксируем цены и сроки в договоре. Никаких скрытых платежей.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">🚚</div>
+        <h3>Работаем по региону</h3>
+        <p>Обслуживаем объекты в Казани и области, возможен срочный выезд.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">✅</div>
+        <h3>Гарантия качества</h3>
+        <p>Даём гарантию на все виды работ и установленные запчасти.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Отзывы</span>
+      <h2>Нам доверяют</h2>
+    </div>
+    <div class="adv-grid">
+      <div class="review-card">
+        <p class="review-text">«Брали поломоечную машину в аренду на время ремонта в ТЦ. Всё привезли, настроили, показали как работать. Очень выручили!»</p>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div>
+            <strong>Алексей</strong>
+            <span>Торговый центр</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">«Машина сломалась прямо перед проверкой. Позвонили в ЛИР, мастер приехал в тот же день. Ремонт сделали быстро и качественно.»</p>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div>
+            <strong>Елена</strong>
+            <span>Управляющая компания</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">«Заключили договор на техобслуживание. Работаем уже полгода, проблем с техникой нет, приезжают строго по графику.»</p>
+        <div class="review-author">
+          <div class="review-avatar">С</div>
+          <div>
+            <strong>Сергей</strong>
+            <span>Логистический склад</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding: 40px 6vw 90px;">
+  <div class="cta">
+    <h2>Нужна техника или ремонт прямо сейчас?</h2>
+    <p>Оставьте заявку — перезвоним в течение 15 минут, проконсультируем и подберём лучшее решение.</p>
+    <a href="#contact" class="btn btn-primary">Получить консультацию</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top: 20px;">
+  <div class="container">
+    <div class="contact-wrap">
+
+      <div class="contact-info">
+        <span class="section-tag">Контакты</span>
+        <h2>Свяжитесь с нами</h2>
+        <p>Звоните или пишите — ответим на любые вопросы по сервису, обслуживанию и аренде поломоечных машин.</p>
+
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <strong>Телефон</strong>
+            <a href="tel:+79003220484">8 900 322 04 84</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:info@lir16.ru">info@lir16.ru</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <strong>Адрес</strong>
+            <span style="color: var(--gray);">г. Казань, Проспект Победы 206</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <strong>Режим работы</strong>
+            <span style="color: var(--gray);">Пн–Сб: 8:00–20:00 · Приём заявок 24/7</span>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами в ближайшее время.'); this.reset();">
+        <h3>Оставить заявку</h3>
+        <div class="field">
+          <label>Ваше имя</label>
+          <input type="text" placeholder="Как к вам обращаться?" required>
+        </div>
+        <div class="field">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="field">
+          <label>Услуга</label>
+          <select required>
+            <option value="">Выберите услугу</option>
+            <option>Сервис и ремонт</option>
+            <option>Техническое обслуживание</option>
+            <option>Аренда поломоечной машины</option>
+            <option>Другое / консультация</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Комментарий (необязательно)</label>
+          <textarea placeholder="Опишите задачу или модель техники"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">
+    ЛИ<span>Р</span>
+  </div>
+  <p>Сервис · Обслуживание · Аренда поломоечных машин</p>
+  <nav>
+    <ul>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </nav>
+  <p style="margin-top: 16px; opacity: 0.6;">© 2025 ЛИР. Все права защищены.</p>
+</footer>
+
+<script>
+  // Функция открытия/закрытия мобильного меню
+  function toggleMenu() {
+    document.getElementById('nav-menu').classList.toggle('active');
+  }
+
+  // Закрываем меню при клике на любую ссылку в нем
+  document.querySelectorAll('#nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('nav-menu').classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>
