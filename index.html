@@ -9,7 +9,6 @@
   <meta name="description" content="ЛИР — профессиональный сервис, техническое обслуживание и аренда поломоечных машин в Казани. Работаем с 2017 года.">
 
   <meta name="robots" content="index, follow">
-  <!-- Если сайт будет жить на lir716.ru, этот тег правильный. Если только на github, лучше заменить на github-ссылку -->
   <link rel="canonical" href="https://lir716.ru/">
 
   <meta property="og:type" content="website">
@@ -620,14 +619,12 @@
   <header>
     <div class="header-inner">
 
-      <!-- ИСПРАВЛЕНО: href="./" -->
       <a href="./" class="logo" aria-label="ЛИР — главная страница">
         ЛИ<span>Р</span>
       </a>
 
       <nav id="nav-menu">
         <ul>
-          <!-- ИСПРАВЛЕНО: Ссылки стали относительными, убраны слеши в начале -->
           <li><a href="./">Главная</a></li>
           <li><a href="./catalog/">Каталог</a></li>
           <li><a href="#services">Сервис</a></li>
@@ -682,12 +679,10 @@
 
         <div class="hero-btns">
 
-          <!-- ИСПРАВЛЕНО: убран слеш -->
           <a href="#contact" class="btn btn-primary">
             Оставить заявку →
           </a>
 
-          <!-- ИСПРАВЛЕНО: href="./catalog/" -->
           <a href="./catalog/" class="btn btn-outline">
             Перейти в каталог
           </a>
@@ -891,9 +886,15 @@
           </div>
 
 
-          <!-- ФОРМА -->
+          <!-- ФОРМА (Интеграция с Formspree) -->
+          
+          <form action="https://formspree.io/f/xoewelkg" method="POST">
 
-          <form onsubmit="event.preventDefault(); alert('Форма пока работает в демонстрационном режиме. Позвоните нам по телефону 8 900 322 04 84.'); this.reset();">
+            <!-- Скрытое поле: возвращает пользователя на главную страницу после отправки -->
+            <input type="hidden" name="_next" value="https://tagirtuktamysev-afk.github.io/lir716/">
+            
+            <!-- Скрытое поле: тема письма, которое придет вам на почту -->
+            <input type="hidden" name="_subject" value="Новая заявка с сайта ЛИР">
 
             <h3>Оставить заявку</h3>
 
@@ -923,11 +924,11 @@
               <label for="contact-service">Услуга</label>
 
               <select id="contact-service" name="service" required>
-                <option value="">Выберите услугу</option>
-                <option>Сервис и ремонт</option>
-                <option>Техническое обслуживание</option>
-                <option>Аренда</option>
-                <option>Покупка оборудования</option>
+                <option value="" disabled selected>Выберите услугу</option>
+                <option value="Сервис и ремонт">Сервис и ремонт</option>
+                <option value="Техническое обслуживание">Техническое обслуживание</option>
+                <option value="Аренда">Аренда</option>
+                <option value="Покупка оборудования">Покупка оборудования</option>
               </select>
             </div>
 
@@ -948,7 +949,6 @@
 
   <footer>
 
-    <!-- ИСПРАВЛЕНО: href="./" -->
     <a href="./" class="logo">
       ЛИ<span>Р</span>
     </a>
@@ -959,7 +959,6 @@
 
     <nav>
       <ul>
-        <!-- ИСПРАВЛЕНО: убраны абсолютные пути -->
         <li><a href="./">Главная</a></li>
         <li><a href="./catalog/">Каталог</a></li>
         <li><a href="#services">Сервис</a></li>
