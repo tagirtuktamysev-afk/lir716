@@ -1,407 +1,866 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Каталог уборочного оборудования в Казани — ЛИР</title>
-  <meta name="description" content="Каталог профессионального уборочного оборудования: поломоечные и подметальные машины, пылесосы и парогенераторы. Модели, характеристики, консультация и запрос цены.">
-  <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#0d0d0d">
-  <meta name="author" content="ЛИР">
+  <title>Каталог поломоечных машин — ЛИР, Казань</title>
 
-  <link rel="canonical" href="https://tagirtuktamysev-afk.github.io/lir716/catalog.html">
+  <meta
+    name="description"
+    content="Каталог поломоечных машин для профессиональной уборки от компании ЛИР. Подбор, продажа, обслуживание и аренда поломоечного оборудования в Казани."
+  >
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lir716.ru/catalog/">
 
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Каталог уборочного оборудования — ЛИР">
-  <meta property="og:description" content="Профессиональное уборочное оборудование: поломоечные машины, подметальная техника, пылесосы и парогенераторы.">
-  <meta property="og:url" content="https://tagirtuktamysev-afk.github.io/lir716/catalog.html">
-  <meta property="og:site_name" content="ЛИР">
+  <meta property="og:title" content="Каталог поломоечных машин — ЛИР">
+  <meta
+    property="og:description"
+    content="Профессиональные поломоечные машины для уборки помещений. Подбор оборудования, продажа и обслуживание."
+  >
+  <meta property="og:url" content="https://lir716.ru/catalog/">
+
+  <link rel="stylesheet" href="../css/style.css">
 
   <style>
-    :root {
-      --orange: #ff7a00;
-      --orange-dark: #e56a00;
-      --black: #0d0d0d;
-      --dark: #1a1a1a;
-      --gray: #a3a3a3;
-      --light: #f5f5f5;
-      --border: #2a2a2a;
+    /* Стили, относящиеся только к каталогу */
+
+    .catalog-page {
+      padding: 45px 0 70px;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--black);
-      color: var(--light);
+
+    .catalog-heading {
+      margin-bottom: 35px;
+    }
+
+    .catalog-heading h1 {
+      margin-bottom: 12px;
+    }
+
+    .catalog-description {
+      max-width: 760px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    .catalog-sidebar {
+      background: #f7f8fa;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .filter-group {
+      margin-bottom: 24px;
+    }
+
+    .filter-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .filter-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      background: #fff;
+      font: inherit;
+    }
+
+    .filter-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .filter-actions button {
+      width: 100%;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-count {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .catalog-sort {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .catalog-sort select {
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      background: #fff;
+      font: inherit;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .catalog-product {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .catalog-product:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+    }
+
+    .product-image {
+      height: 220px;
+      background: #f3f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-image span {
+      font-size: 14px;
+    }
+
+    .product-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px;
+    }
+
+    .product-category {
+      color: #777;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+
+    .product-content h2 {
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 0 0 12px;
+    }
+
+    .product-description {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .product-specs {
+      padding: 0;
+      margin: 0 0 20px;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .product-specs li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .product-specs li:last-child {
+      border-bottom: none;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    .product-actions a {
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .catalog-empty {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      color: #777;
+      background: #f7f8fa;
+      border-radius: 10px;
+      grid-column: 1 / -1;
+    }
+
+    .catalog-contact {
+      margin-top: 55px;
+      padding: 35px;
+      background: #f5f7f9;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .catalog-contact p {
+      max-width: 650px;
+      margin: 12px auto 22px;
+      color: #666;
       line-height: 1.6;
     }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--orange);
-      outline-offset: 3px;
+
+    @media (max-width: 900px) {
+      .catalog-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .filter-group {
+        margin: 0;
+      }
+
+      .filter-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+      }
     }
 
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(13, 13, 13, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 6vw; max-width: 1400px; margin: 0 auto;
-    }
-    .logo { font-weight: 900; font-size: 2rem; letter-spacing: 1px; }
-    .logo span { color: var(--orange); }
-    nav ul { display: flex; gap: 28px; list-style: none; }
-    nav a { font-size: 0.95rem; opacity: 0.85; transition: 0.2s; }
-    nav a:hover, nav a.active { opacity: 1; color: var(--orange); }
-    .header-phone { font-weight: 700; color: var(--orange); }
+    @media (max-width: 600px) {
+      .catalog-page {
+        padding: 30px 0 50px;
+      }
 
-    .container {
-      max-width: 1400px; margin: 0 auto; padding: 40px 6vw;
-      display: flex; gap: 40px;
-    }
+      .catalog-sidebar {
+        grid-template-columns: 1fr;
+      }
 
-    .filters {
-      width: 260px; flex-shrink: 0;
-      background: var(--dark); border-radius: 16px;
-      padding: 24px; border: 1px solid var(--border);
-      height: fit-content; position: sticky; top: 100px;
-    }
-    .filters h2 {
-      font-size: 1.1rem; margin-bottom: 20px;
-      border-bottom: 1px solid var(--border); padding-bottom: 12px;
-    }
-    .filter-group { margin-bottom: 24px; }
-    .filter-group h3 {
-      font-size: 0.9rem; color: var(--gray); margin-bottom: 12px;
-      text-transform: uppercase; letter-spacing: 1px;
-    }
-    .filter-group label {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 8px; font-size: 0.95rem; cursor: pointer;
-    }
-    .filter-group input[type="checkbox"] {
-      accent-color: var(--orange); width: 16px; height: 16px;
-    }
-    .price-inputs { display: flex; gap: 10px; align-items: center; }
-    .price-inputs input {
-      width: 100%; min-width: 0; padding: 8px 12px;
-      background: var(--black); border: 1px solid var(--border);
-      border-radius: 6px; color: var(--light); font-size: 0.9rem;
-    }
-    .price-inputs input:focus { outline: none; border-color: var(--orange); }
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
 
-    .catalog-main { flex-grow: 1; min-width: 0; }
-    .catalog-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 30px; flex-wrap: wrap; gap: 16px;
-    }
-    .catalog-header h1 { font-size: 1.8rem; line-height: 1.25; }
-    .catalog-header span { color: var(--gray); font-size: 0.9rem; }
-    select {
-      padding: 10px 16px; background: var(--dark); color: var(--light);
-      border: 1px solid var(--border); border-radius: 8px;
-      font-family: inherit; font-size: 0.95rem; cursor: pointer;
-    }
-    select:focus { outline: none; border-color: var(--orange); }
+      .product-image {
+        height: 200px;
+      }
 
-    .catalog-intro {
-      color: var(--gray); margin: -12px 0 28px;
-      max-width: 900px;
-    }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .product-card {
-      background: var(--dark); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px;
-      display: flex; flex-direction: column;
-      transition: 0.3s; position: relative; overflow: hidden;
-    }
-    .product-card:hover { transform: translateY(-5px); border-color: var(--orange); }
-    .product-badge {
-      position: absolute; top: 16px; left: 16px;
-      background: var(--orange); color: var(--black);
-      font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;
-    }
-    .product-image {
-      height: 180px; background: #111; border-radius: 8px;
-      margin-bottom: 20px; display: flex; align-items: center;
-      justify-content: center; font-size: 3rem; color: #333;
-    }
-    .product-brand {
-      font-size: 0.8rem; color: var(--orange); font-weight: 600;
-      text-transform: uppercase; margin-bottom: 4px;
-    }
-    .product-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
-    .product-specs { list-style: none; margin-bottom: 20px; flex-grow: 1; }
-    .product-specs li {
-      font-size: 0.85rem; color: var(--gray); padding: 4px 0;
-      display: flex; justify-content: space-between; gap: 12px;
-      border-bottom: 1px dashed #333;
-    }
-    .product-specs li span { color: var(--light); text-align: right; }
-    .product-price { font-size: 1.4rem; font-weight: 800; color: var(--orange); margin-bottom: 16px; }
-    .product-price small { font-size: 0.8rem; color: var(--gray); font-weight: 400; }
-    .btn {
-      display: inline-block; padding: 12px 20px; border-radius: 8px;
-      font-weight: 700; font-size: 0.95rem; text-align: center;
-      transition: 0.25s; cursor: pointer; border: 2px solid transparent;
-    }
-    .btn-primary { background: var(--orange); color: var(--black); }
-    .btn-primary:hover { background: var(--orange-dark); }
+      .catalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
 
-    .catalog-seo {
-      margin-top: 44px; padding: 28px;
-      background: var(--dark); border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-    .catalog-seo h2 { font-size: 1.35rem; margin-bottom: 12px; }
-    .catalog-seo h3 { font-size: 1.05rem; margin: 22px 0 8px; color: var(--light); }
-    .catalog-seo p { color: var(--gray); margin-bottom: 12px; }
-    .catalog-seo ul { color: var(--gray); padding-left: 22px; }
-    .catalog-seo li { margin: 6px 0; }
-    .contact-note {
-      margin-top: 20px; padding-top: 18px;
-      border-top: 1px solid var(--border); color: var(--gray);
-    }
-    .contact-note a { color: var(--orange); font-weight: 700; }
+      .catalog-sort {
+        width: 100%;
+        justify-content: space-between;
+      }
 
-    footer {
-      border-top: 1px solid var(--border); padding: 24px 6vw;
-      color: var(--gray); text-align: center;
-    }
+      .catalog-sort select {
+        max-width: 65%;
+      }
 
-    @media (max-width: 992px) {
-      .container { flex-direction: column; }
-      .filters { width: 100%; position: static; }
-      nav ul { display: none; }
-    }
-    @media (max-width: 480px) {
-      .header-inner { flex-direction: column; gap: 10px; }
-      .product-card { padding: 16px; }
-      .catalog-header h1 { font-size: 1.55rem; }
-      .catalog-seo { padding: 20px; }
+      .catalog-contact {
+        padding: 25px 18px;
+      }
     }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Каталог уборочного оборудования — ЛИР",
-    "description": "Каталог профессионального уборочного оборудования: поломоечные и подметальные машины, пылесосы и парогенераторы.",
-    "url": "https://tagirtuktamysev-afk.github.io/lir716/catalog.html",
-    "inLanguage": "ru",
-    "mainEntity": {
-      "@type": "ItemList",
-      "numberOfItems": 6,
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Поломоечная машина SC530BD"},
-        {"@type": "ListItem", "position": 2, "name": "Поломоечная машина SC350B"},
-        {"@type": "ListItem", "position": 3, "name": "Поломоечная машина CT 15 B 35 R"},
-        {"@type": "ListItem", "position": 4, "name": "Поломоечная машина с цилиндрическими щетками"},
-        {"@type": "ListItem", "position": 5, "name": "Поломоечная машина с местом оператора"},
-        {"@type": "ListItem", "position": 6, "name": "Компактная поломоечная машина Nilfisk"}
-      ]
-    }
-  }
-  </script>
 </head>
+
 <body>
 
-<header>
-  <div class="header-inner">
-    <a href="index.html" class="logo" aria-label="ЛИР — главная страница">ЛИ<span>Р</span></a>
-    <nav aria-label="Основная навигация">
-      <ul>
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="catalog.html" class="active" aria-current="page">Каталог</a></li>
-        <li><a href="index.html#services">Сервис</a></li>
-        <li><a href="index.html#reviews">Отзывы</a></li>
-      </ul>
-    </nav>
-    <a href="tel:+79003220484" class="header-phone" aria-label="Позвонить по номеру 8 900 322 04 84">8 900 322 04 84</a>
-  </div>
-</header>
+  <!-- ШАПКА САЙТА -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
 
-<div class="container">
-  <aside class="filters" aria-label="Фильтры каталога">
-    <h2>Фильтры</h2>
+        <a href="/" class="logo">
+          ЛИР
+        </a>
 
-    <div class="filter-group">
-      <h3>Цена, ₽</h3>
-      <div class="price-inputs">
-        <input type="number" placeholder="От" min="0" aria-label="Минимальная цена">
-        <span style="color: var(--gray);">—</span>
-        <input type="number" placeholder="До" min="0" aria-label="Максимальная цена">
+        <nav class="nav">
+          <a href="/">Главная</a>
+          <a href="/#services">Услуги</a>
+          <a href="/catalog/" aria-current="page">Каталог</a>
+          <a href="/#reviews">Отзывы</a>
+          <a href="/#contact">Контакты</a>
+        </nav>
+
+        <a href="tel:+79003220484" class="header-phone">
+          +7 (900) 322-04-84
+        </a>
+
       </div>
     </div>
+  </header>
 
-    <div class="filter-group">
-      <h3>Производитель</h3>
-      <label><input type="checkbox"> VinnerMyer</label>
-      <label><input type="checkbox"> Lavor Pro</label>
-      <label><input type="checkbox"> Ghibli</label>
-      <label><input type="checkbox"> Haotian</label>
-      <label><input type="checkbox"> Nilfisk</label>
-    </div>
 
-    <div class="filter-group">
-      <h3>Тип техники</h3>
-      <label><input type="checkbox"> Поломоечные машины</label>
-      <label><input type="checkbox"> Подметальные машины</label>
-      <label><input type="checkbox"> Пылесосы</label>
-      <label><input type="checkbox"> Парогенераторы</label>
-    </div>
+  <!-- КАТАЛОГ -->
+  <main class="catalog-page">
+    <div class="container">
 
-    <div class="filter-group">
-      <h3>Рабочая ширина</h3>
-      <label><input type="checkbox"> до 400 мм</label>
-      <label><input type="checkbox"> 400–600 мм</label>
-      <label><input type="checkbox"> 600–800 мм</label>
-      <label><input type="checkbox"> от 800 мм</label>
-    </div>
+      <div class="catalog-heading">
+        <h1>Каталог поломоечных машин</h1>
 
-    <button class="btn btn-primary" type="button" style="width:100%; margin-top:10px;" disabled aria-disabled="true" title="Фильтрация пока не подключена">Фильтры скоро появятся</button>
-  </aside>
-
-  <main class="catalog-main">
-    <div class="catalog-header">
-      <div>
-        <h1>Каталог уборочного оборудования</h1>
-        <span>6 представленных моделей</span>
+        <p class="catalog-description">
+          Подберите профессиональную поломоечную машину для вашего объекта.
+          Поможем выбрать оборудование с учётом площади помещения,
+          типа покрытия и интенсивности уборки.
+          Предлагаем продажу, аренду, ремонт и обслуживание оборудования.
+        </p>
       </div>
-      <label>
-        <span class="visually-hidden">Сортировка товаров</span>
-        <select aria-label="Сортировка товаров" disabled>
-          <option>Сортировка пока недоступна</option>
-        </select>
-      </label>
-    </div>
 
-    <p class="catalog-intro">
-      В каталоге представлены модели профессиональной уборочной техники для ежедневной уборки помещений и коммерческих объектов. Характеристики указаны в карточках оборудования. Чтобы уточнить актуальную цену, наличие или возможность аренды, свяжитесь с нами по телефону.
-    </p>
 
-    <section class="products-grid" aria-label="Модели уборочного оборудования">
-      <article class="product-card">
-        <div class="product-badge">Хит</div>
-        <div class="product-image" role="img" aria-label="Иллюстрация поломоечной машины">🧹</div>
-        <div class="product-brand">VinnerMyer</div>
-        <h2 class="product-title">Поломоечная машина SC530BD</h2>
-        <ul class="product-specs">
-          <li>Ширина щетки <span>530 мм</span></li>
-          <li>Ширина балки <span>830 мм</span></li>
-          <li>Баки <span>60/65 л</span></li>
-          <li>Производительность <span>2200 м²/ч</span></li>
-        </ul>
-        <div class="product-price">По запросу <small>или в аренду</small></div>
-        <a href="tel:+79003220484" class="btn btn-primary">Узнать цену</a>
-      </article>
+      <div class="catalog-layout">
 
-      <article class="product-card">
-        <div class="product-image" role="img" aria-label="Иллюстрация компактной поломоечной машины">🧼</div>
-        <div class="product-brand">VinnerMyer</div>
-        <h2 class="product-title">Поломоечная машина SC350B</h2>
-        <ul class="product-specs">
-          <li>Ширина щетки <span>350 мм</span></li>
-          <li>Ширина балки <span>450 мм</span></li>
-          <li>Баки <span>18/20 л</span></li>
-          <li>Производительность <span>1500 м²/ч</span></li>
-        </ul>
-        <div class="product-price">По запросу <small>или в аренду</small></div>
-        <a href="tel:+79003220484" class="btn btn-primary">Узнать цену</a>
-      </article>
+        <!-- ФИЛЬТРЫ -->
+        <aside class="catalog-sidebar">
 
-      <article class="product-card">
-        <div class="product-image" role="img" aria-label="Иллюстрация поломоечной машины">⚙️</div>
-        <div class="product-brand">Lavor Pro</div>
-        <h2 class="product-title">Поломоечная машина CT 15 B 35 R</h2>
-        <ul class="product-specs">
-          <li>Тип <span>Аккумуляторная</span></li>
-          <li>Рабочая ширина <span>350 мм</span></li>
-          <li>Бак <span>15 л</span></li>
-          <li>Производительность <span>1400 м²/ч</span></li>
-        </ul>
-        <div class="product-price">По запросу <small>или в аренду</small></div>
-        <a href="tel:+79003220484" class="btn btn-primary">Узнать цену</a>
-      </article>
+          <div class="filter-group">
+            <label for="manufacturer">Производитель</label>
 
-      <article class="product-card">
-        <div class="product-badge">Новинка</div>
-        <div class="product-image" role="img" aria-label="Иллюстрация поломоечной машины с цилиндрическими щётками">🔧</div>
-        <div class="product-brand">Ghibli</div>
-        <h2 class="product-title">Поломоечная машина с цилиндрическими щётками</h2>
-        <ul class="product-specs">
-          <li>Тип щёток <span>Цилиндрические</span></li>
-          <li>Рабочая ширина <span>430 мм</span></li>
-          <li>Баки <span>45/50 л</span></li>
-          <li>Производительность <span>1800 м²/ч</span></li>
-        </ul>
-        <div class="product-price">По запросу <small>или в аренду</small></div>
-        <a href="tel:+79003220484" class="btn btn-primary">Узнать цену</a>
-      </article>
+            <select id="manufacturer">
+              <option value="all">Все производители</option>
+              <option value="vinner">VinnerMyer</option>
+              <option value="karcher">Kärcher</option>
+              <option value="comac">Comac</option>
+            </select>
+          </div>
 
-      <article class="product-card">
-        <div class="product-image" role="img" aria-label="Иллюстрация поломоечной машины с местом оператора">🧽</div>
-        <div class="product-brand">Haotian</div>
-        <h2 class="product-title">Поломоечная машина с местом оператора</h2>
-        <ul class="product-specs">
-          <li>Тип <span>Райдер</span></li>
-          <li>Рабочая ширина <span>660 мм</span></li>
-          <li>Производительность <span>3650 м²/ч</span></li>
-          <li>Питание <span>Аккумулятор</span></li>
-        </ul>
-        <div class="product-price">По запросу <small>или в аренду</small></div>
-        <a href="tel:+79003220484" class="btn btn-primary">Узнать цену</a>
-      </article>
+          <div class="filter-group">
+            <label for="machineType">Тип машины</label>
 
-      <article class="product-card">
-        <div class="product-image" role="img" aria-label="Иллюстрация компактной поломоечной машины">🧴</div>
-        <div class="product-brand">Nilfisk</div>
-        <h2 class="product-title">Компактная поломоечная машина</h2>
-        <ul class="product-specs">
-          <li>Рабочая ширина <span>430 мм</span></li>
-          <li>Баки <span>25/25 л</span></li>
-          <li>Тип <span>Аккумуляторная</span></li>
-          <li>Производительность <span>1700 м²/ч</span></li>
-        </ul>
-        <div class="product-price">По запросу <small>или в аренду</small></div>
-        <a href="tel:+79003220484" class="btn btn-primary">Узнать цену</a>
-      </article>
-    </section>
+            <select id="machineType">
+              <option value="all">Все типы</option>
+              <option value="walk">С ручным управлением</option>
+              <option value="ride">С местом оператора</option>
+            </select>
+          </div>
 
-    <section class="catalog-seo" aria-labelledby="catalog-info-title">
-      <h2 id="catalog-info-title">Профессиональное уборочное оборудование</h2>
-      <p>
-        В каталоге ЛИР собраны модели профессиональной уборочной техники: поломоечные машины для влажной уборки полов, а также оборудование различных производителей. При выборе техники важно учитывать площадь помещения, тип напольного покрытия, ширину уборки, объём баков и предполагаемую интенсивность эксплуатации.
-      </p>
-      <h3>Как выбрать поломоечную машину</h3>
-      <p>
-        Для небольших помещений обычно рассматривают компактные модели, а для просторных коммерческих и промышленных объектов — машины с большей рабочей шириной и производительностью. Сравните характеристики в карточках и уточните, какая модель подойдёт под ваши задачи.
-      </p>
-      <h3>Подбор и стоимость оборудования</h3>
-      <p>
-        Стоимость, наличие, условия аренды и комплектацию необходимо уточнять отдельно: эти сведения могут меняться. Позвоните нам, чтобы запросить актуальную информацию по выбранной модели.
-      </p>
-      <div class="contact-note">
-        Консультация по каталогу: <a href="tel:+79003220484">8 900 322 04 84</a>.
+          <div class="filter-actions">
+            <button
+              type="button"
+              class="btn"
+              onclick="applyFilters()"
+            >
+              Применить
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="resetFilters()"
+            >
+              Сбросить
+            </button>
+          </div>
+
+        </aside>
+
+
+        <!-- ТОВАРЫ -->
+        <section class="catalog-results">
+
+          <div class="catalog-toolbar">
+
+            <div class="catalog-count" id="catalogCount">
+              Найдено товаров: 6
+            </div>
+
+            <div class="catalog-sort">
+              <label for="sortProducts">Сортировка:</label>
+
+              <select id="sortProducts" onchange="sortProducts()">
+                <option value="popular">По популярности</option>
+                <option value="name-asc">По названию А–Я</option>
+                <option value="name-desc">По названию Я–А</option>
+              </select>
+            </div>
+
+          </div>
+
+
+          <div class="catalog-grid" id="catalogGrid">
+
+            <!-- ТОВАР 1 -->
+            <article
+              class="catalog-product"
+              data-manufacturer="vinner"
+              data-type="walk"
+              data-name="VinnerMyer SC530BD"
+              data-popularity="6"
+            >
+
+              <div class="product-image">
+                <span>Фото скоро появится</span>
+              </div>
+
+              <div class="product-content">
+
+                <div class="product-category">
+                  VinnerMyer · С ручным управлением
+                </div>
+
+                <h2>VinnerMyer SC530BD</h2>
+
+                <p class="product-description">
+                  Компактная профессиональная поломоечная машина
+                  для ежедневной уборки помещений.
+                </p>
+
+                <ul class="product-specs">
+                  <li>Тип: аккумуляторная</li>
+                  <li>Управление: ручное</li>
+                  <li>Назначение: коммерческие помещения</li>
+                </ul>
+
+                <div class="product-actions">
+                  <a
+                    href="tel:+79003220484"
+                    class="btn"
+                  >
+                    Узнать цену
+                  </a>
+                </div>
+
+              </div>
+            </article>
+
+
+            <!-- ТОВАР 2 -->
+            <article
+              class="catalog-product"
+              data-manufacturer="vinner"
+              data-type="ride"
+              data-name="VinnerMyer SC660"
+              data-popularity="5"
+            >
+
+              <div class="product-image">
+                <span>Фото скоро появится</span>
+              </div>
+
+              <div class="product-content">
+
+                <div class="product-category">
+                  VinnerMyer · С местом оператора
+                </div>
+
+                <h2>VinnerMyer SC660</h2>
+
+                <p class="product-description">
+                  Машина для эффективной уборки больших площадей
+                  на коммерческих и промышленных объектах.
+                </p>
+
+                <ul class="product-specs">
+                  <li>Тип: профессиональная</li>
+                  <li>Управление: с местом оператора</li>
+                  <li>Назначение: большие площади</li>
+                </ul>
+
+                <div class="product-actions">
+                  <a href="tel:+79003220484" class="btn">
+                    Узнать цену
+                  </a>
+                </div>
+
+              </div>
+            </article>
+
+
+            <!-- ТОВАР 3 -->
+            <article
+              class="catalog-product"
+              data-manufacturer="karcher"
+              data-type="walk"
+              data-name="Kärcher BD 50/50"
+              data-popularity="4"
+            >
+
+              <div class="product-image">
+                <span>Фото скоро появится</span>
+              </div>
+
+              <div class="product-content">
+
+                <div class="product-category">
+                  Kärcher · С ручным управлением
+                </div>
+
+                <h2>Kärcher BD 50/50</h2>
+
+                <p class="product-description">
+                  Профессиональная поломоечная машина
+                  для уборки торговых и производственных помещений.
+                </p>
+
+                <ul class="product-specs">
+                  <li>Тип: профессиональная</li>
+                  <li>Управление: ручное</li>
+                  <li>Назначение: регулярная уборка</li>
+                </ul>
+
+                <div class="product-actions">
+                  <a href="tel:+79003220484" class="btn">
+                    Узнать цену
+                  </a>
+                </div>
+
+              </div>
+            </article>
+
+
+            <!-- ТОВАР 4 -->
+            <article
+              class="catalog-product"
+              data-manufacturer="karcher"
+              data-type="ride"
+              data-name="Kärcher B 90 R"
+              data-popularity="3"
+            >
+
+              <div class="product-image">
+                <span>Фото скоро появится</span>
+              </div>
+
+              <div class="product-content">
+
+                <div class="product-category">
+                  Kärcher · С местом оператора
+                </div>
+
+                <h2>Kärcher B 90 R</h2>
+
+                <p class="product-description">
+                  Машина с сиденьем оператора для уборки
+                  просторных помещений и больших объектов.
+                </p>
+
+                <ul class="product-specs">
+                  <li>Тип: профессиональная</li>
+                  <li>Управление: с местом оператора</li>
+                  <li>Назначение: большие площади</li>
+                </ul>
+
+                <div class="product-actions">
+                  <a href="tel:+79003220484" class="btn">
+                    Узнать цену
+                  </a>
+                </div>
+
+              </div>
+            </article>
+
+
+            <!-- ТОВАР 5 -->
+            <article
+              class="catalog-product"
+              data-manufacturer="comac"
+              data-type="walk"
+              data-name="Comac Vispa"
+              data-popularity="2"
+            >
+
+              <div class="product-image">
+                <span>Фото скоро появится</span>
+              </div>
+
+              <div class="product-content">
+
+                <div class="product-category">
+                  Comac · С ручным управлением
+                </div>
+
+                <h2>Comac Vispa</h2>
+
+                <p class="product-description">
+                  Компактное решение для уборки небольших
+                  коммерческих и административных помещений.
+                </p>
+
+                <ul class="product-specs">
+                  <li>Тип: компактная</li>
+                  <li>Управление: ручное</li>
+                  <li>Назначение: небольшие площади</li>
+                </ul>
+
+                <div class="product-actions">
+                  <a href="tel:+79003220484" class="btn">
+                    Узнать цену
+                  </a>
+                </div>
+
+              </div>
+            </article>
+
+
+            <!-- ТОВАР 6 -->
+            <article
+              class="catalog-product"
+              data-manufacturer="comac"
+              data-type="ride"
+              data-name="Comac Innova"
+              data-popularity="1"
+            >
+
+              <div class="product-image">
+                <span>Фото скоро появится</span>
+              </div>
+
+              <div class="product-content">
+
+                <div class="product-category">
+                  Comac · С местом оператора
+                </div>
+
+                <h2>Comac Innova</h2>
+
+                <p class="product-description">
+                  Профессиональная машина для уборки
+                  крупных торговых, складских и производственных объектов.
+                </p>
+
+                <ul class="product-specs">
+                  <li>Тип: профессиональная</li>
+                  <li>Управление: с местом оператора</li>
+                  <li>Назначение: большие площади</li>
+                </ul>
+
+                <div class="product-actions">
+                  <a href="tel:+79003220484" class="btn">
+                    Узнать цену
+                  </a>
+                </div>
+
+              </div>
+            </article>
+
+
+            <div class="catalog-empty" id="catalogEmpty">
+              По выбранным параметрам ничего не найдено.
+              Попробуйте изменить фильтры.
+            </div>
+
+          </div>
+
+        </section>
+
       </div>
-    </section>
+
+
+      <!-- ПРИЗЫВ К ОБРАЩЕНИЮ -->
+      <section class="catalog-contact">
+
+        <h2>Не знаете, какую машину выбрать?</h2>
+
+        <p>
+          Расскажите нам о вашем объекте, и мы поможем подобрать
+          подходящую поломоечную машину. Проконсультируем по продаже,
+          аренде, ремонту и техническому обслуживанию.
+        </p>
+
+        <a href="tel:+79003220484" class="btn">
+          Позвонить: +7 (900) 322-04-84
+        </a>
+
+      </section>
+
+    </div>
   </main>
-</div>
 
-<footer>
-  <p>ЛИР — каталог профессионального уборочного оборудования.</p>
-</footer>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div>
+          <a href="/" class="logo">ЛИР</a>
+
+          <p>
+            Профессиональное уборочное оборудование.
+            Продажа, аренда, ремонт и обслуживание.
+          </p>
+        </div>
+
+        <div>
+          <h3>Навигация</h3>
+
+          <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/#services">Услуги</a></li>
+            <li><a href="/catalog/">Каталог</a></li>
+            <li><a href="/#reviews">Отзывы</a></li>
+            <li><a href="/#contact">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Контакты</h3>
+
+          <p>
+            <a href="tel:+79003220484">
+              +7 (900) 322-04-84
+            </a>
+          </p>
+
+          <p>
+            <a href="mailto:info@lir16.ru">
+              info@lir16.ru
+            </a>
+          </p>
+
+          <p>
+            Казань, Проспект Победы, 206
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="currentYear"></span> ЛИР. Все права защищены.
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const products = Array.from(
+      document.querySelectorAll('.catalog-product')
+    );
+
+    function applyFilters() {
+      const manufacturer =
+        document.getElementById('manufacturer').value;
+
+      const machineType =
+        document.getElementById('machineType').value;
+
+      let visibleCount = 0;
+
+      products.forEach(product => {
+        const matchesManufacturer =
+          manufacturer === 'all' ||
+          product.dataset.manufacturer === manufacturer;
+
+        const matchesType =
+          machineType === 'all' ||
+          product.dataset.type === machineType;
+
+        const isVisible =
+          matchesManufacturer && matchesType;
+
+        product.style.display = isVisible ? 'flex' : 'none';
+
+        if (isVisible) {
+          visibleCount++;
+        }
+      });
+
+      document.getElementById('catalogCount').textContent =
+        'Найдено товаров: ' + visibleCount;
+
+      document.getElementById('catalogEmpty').style.display =
+        visibleCount === 0 ? 'block' : 'none';
+    }
+
+
+    function resetFilters() {
+      document.getElementById('manufacturer').value = 'all';
+      document.getElementById('machineType').value = 'all';
+
+      applyFilters();
+    }
+
+
+    function sortProducts() {
+      const sortValue =
+        document.getElementById('sortProducts').value;
+
+      const catalogGrid =
+        document.getElementById('catalogGrid');
+
+      const sortedProducts = [...products];
+
+      if (sortValue === 'name-asc') {
+        sortedProducts.sort((a, b) =>
+          a.dataset.name.localeCompare(
+            b.dataset.name,
+            'ru'
+          )
+        );
+      }
+
+      if (sortValue === 'name-desc') {
+        sortedProducts.sort((a, b) =>
+          b.dataset.name.localeCompare(
+            a.dataset.name,
+            'ru'
+          )
+        );
+      }
+
+      if (sortValue === 'popular') {
+        sortedProducts.sort((a, b) =>
+          Number(b.dataset.popularity) -
+          Number(a.dataset.popularity)
+        );
+      }
+
+      sortedProducts.forEach(product => {
+        catalogGrid.insertBefore(
+          product,
+          document.getElementById('catalogEmpty')
+        );
+      });
+    }
+
+
+    document.getElementById('currentYear').textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
